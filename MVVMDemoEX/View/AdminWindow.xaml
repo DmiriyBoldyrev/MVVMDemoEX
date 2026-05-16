@@ -1,0 +1,50 @@
+﻿<Window x:Class="MVVMDemoEX.View.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MVVMDemoEX.View"
+        xmlns:vm="clr-namespace:MVVMDemoEX.ViewModel"
+        mc:Ignorable="d"
+        Title="Окно администратора" Height="520" Width="400">
+    <Window.DataContext>
+        <vm:AdminViewModel/>
+    </Window.DataContext>
+    <Grid>
+        <StackPanel Grid.Row="1">
+
+            <Button Width="350"
+                    Height="20"
+                    Margin="10"
+                    Content="Добавить нового пользователя"
+                    Command="{Binding OpenNewUserWindowCommand}"/>
+            <Button Width="350"
+                    Height="20"
+                    Margin="10"
+                    Content="Удалить выбранного пользователя"
+                    Command="{Binding DeleteUserCommand}"/>
+            <Button Width="350"
+                    Height="20"
+                    Margin="10"
+                    Content="Изменить состояние блокировки текущего пользователя"
+                    Command="{Binding OpenEditWindowCommand}"/>
+            <Button Width="350"
+                    Height="20"
+                    Margin="10"
+                    Content="Изменить данные текущего пользователя"
+                    Command="{Binding StatusIsBlockedCommand}"/>
+            <Button Width="150"
+                    Height="20"
+                    Margin="10,40"
+                    Content="Закрыть окно"
+                    Command="{Binding CanselCommand}"/>
+        </StackPanel>
+        <ListBox Grid.Row="0"
+                 Height="220"
+                 Width="360"/>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+    </Grid>
+</Window>

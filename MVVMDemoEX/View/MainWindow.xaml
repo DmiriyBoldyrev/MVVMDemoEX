@@ -1,0 +1,29 @@
+﻿<Window x:Class="MVVMDemoEX.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MVVMDemoEX"
+        mc:Ignorable="d"
+        xmlns:vm ="clr-namespace:MVVMDemoEX.ViewModel"
+        Title="Окно авторизации" Height="530" Width="380"
+        MaxHeight="530" MaxWidth="380"
+        WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:AuthorisationViewModel/>
+    </Window.DataContext>
+    <Grid Background="CadetBlue">
+  
+        <Button Command="{Binding LoginButtonCommand}" Content="Войти" HorizontalAlignment="Center" Margin="0,453,0,0" VerticalAlignment="Top" Width="236" Height="33"/>
+        <Button Command="{Binding MixCapchaImagesCommand}" Content="Перемешать" HorizontalAlignment="Left" Margin="228,273,0,0" VerticalAlignment="Top" Width="116" Height="43"/>
+        <Image Source="{Binding CapchaImageLeftTop}" HorizontalAlignment="Left" Height="76" Margin="29,233,0,0" VerticalAlignment="Top" Width="84" Stretch="Fill"/>
+        <Image Source="{Binding CapchaImageRight}" HorizontalAlignment="Left" Height="76" Margin="131,316,0,0" VerticalAlignment="Top" Width="84" Stretch="Fill"/>
+        <Image Source="{Binding CapchaImageLeft}" HorizontalAlignment="Left" Height="76" Margin="29,316,0,0" VerticalAlignment="Top" Width="84" Stretch="Fill"/>
+        <Image Source="{Binding CapchaImageRightTop}" HorizontalAlignment="Left" Height="76" Margin="131,233,0,0" VerticalAlignment="Top" Width="84" Stretch="Fill"/>
+        <Label Content="Логин" HorizontalAlignment="Left" Margin="29,49,0,0" VerticalAlignment="Top" Width="118"/>
+        <Label Content="Пароль" HorizontalAlignment="Left" Margin="29,111,0,0" VerticalAlignment="Top" Width="118"/>
+        <TextBox Text="{Binding LoginTextBox}" HorizontalAlignment="Left" Margin="166,51,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="178" Height="25"/>
+        <TextBox Text="{Binding PasswordTextBox}" HorizontalAlignment="Left" Margin="166,113,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="178" Height="25"/>
+
+    </Grid>
+</Window>
